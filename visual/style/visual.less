@@ -3,9 +3,10 @@
 .ci button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
 .ci button:focus-visible, .ci input:focus-visible, .ci-thread:focus-visible { outline: 2px solid #E3BC3C; outline-offset: 2px; }
 .ci-canvas, .ci-labels { position: absolute; left: 0; top: 0; } .ci-labels { pointer-events: none; }
-.ci-top { position: absolute; left: 28px; right: 28px; top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.ci-brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; white-space: nowrap; } .ci-mark { width: 26px; height: 23px; }
-.ci-chips { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.ci-top { position: absolute; left: 28px; right: 28px; top: 18px; display: flex; justify-content: flex-start; align-items: center; }
+/* Header content starts on the left: Power BI draws its own icons over the top right corner. */
+.ci-brand { flex: none; width: 302px; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; white-space: nowrap; } .ci-mark { width: 26px; height: 23px; }
+.ci-chips { display: flex; gap: 4px; flex-wrap: wrap; margin-left: -11px; } .ci-ask .ci-brand { width: 314px; }
 .ci button.ci-chip { padding: 4px 11px; border-radius: 14px; font-size: 13px; color: #C6D0E6; border: 1px solid transparent; } .ci button.ci-chip:hover { color: #fff; border-color: #51648C; } .ci button.ci-chip.on { background: #EEF2FA; color: #111F38; }
 .ci-only { color: #C6D0E6; }
 .ci-side { position: absolute; left: 28px; top: 78px; width: 270px; }
@@ -30,4 +31,4 @@
 .ci-chart { width: 100%; max-width: 640px; display: block; margin: 12px 0 4px; } .ci-chart .ax { fill: #B9C4DC; font-size: 11px; } .ci-chart .ax.gold { fill: #E3BC3C; }
 .ci-form { display: flex; gap: 8px; padding-top: 10px; } .ci-form input { flex: 1; min-width: 0; font: inherit; font-size: 15px; color: #fff; background: #0E1A31; border: 1px solid #51648C; border-radius: 4px; padding: 10px 14px; } .ci-form input::placeholder { color: #A9B6D2; } .ci button.ci-go { background: #C9A227; color: #111F38; font-weight: 600; border-radius: 4px; padding: 0 22px; } .ci button.ci-go:hover { background: #E3BC3C; }
 .ci-msg { position: absolute; left: 28px; top: 78px; max-width: 460px; font-size: 15px; }
-.ci-small .ci-side, .ci-small .ci-left { width: 175px; } .ci-small .ci-big { font-size: 34px; } .ci-small .ci-line { font-size: 14px; } .ci-small .ci-more { font-size: 12px; } .ci-small button.ci-q { font-size: 13px; } .ci-small .ci-kpi b { font-size: 17px; } .ci-small .ci-kpi span { font-size: 11px; } .ci-small .ci-body { gap: 20px; } .ci-small .ci-left h1 { font-size: 18px; } .ci-small .ci-bar { grid-template-columns: 105px 1fr 110px; }
+.ci-small .ci-brand { width: 182px; } .ci-small.ci-ask .ci-brand { width: 199px; } .ci-small button.ci-chip { padding: 3px 7px; font-size: 12px; } .ci-small .ci-side, .ci-small .ci-left { width: 175px; } .ci-small .ci-big { font-size: 34px; } .ci-small .ci-line { font-size: 14px; } .ci-small .ci-more { font-size: 12px; } .ci-small button.ci-q { font-size: 13px; } .ci-small .ci-kpi b { font-size: 17px; } .ci-small .ci-kpi span { font-size: 11px; } .ci-small .ci-body { gap: 20px; } .ci-small .ci-left h1 { font-size: 18px; } .ci-small .ci-bar { grid-template-columns: 105px 1fr 110px; }

@@ -347,6 +347,24 @@ export function scopeName(rows: GridRow[]): string {
     const r = regionsIn(rows); return r.length === REGIONS.length ? "All regions" : r.join(", ") || "No access";
 }
 
+/** A region worth suggesting: one this person can see, and not the one already on screen. */
+export function otherRegion(allowed: string[], current?: string, preferred = "Scotland"): string | undefined {
+    if (allowed.length < 2) return undefined;
+    const c = allowed.filter(r => r !== current); return c.indexOf(preferred) >= 0 ? preferred : c[0];
+}
+const inRegion = (r: string) => `What about in ${/^(South|Midlands|North)$/.test(r) ? "the " : ""}${r}?`;
+function followUps(id: string, allowed: string[], region?: string, segment?: string): string[] {
+    const out: string[] = [];
+    for (const t of FOLLOW[id] || []) {
+        const q = t.toLowerCase(), r = (REGION_WORDS.find(([x]) => x.test(q)) || [])[1], g = (SEGMENT_WORDS.find(([x]) => x.test(q)) || [])[1];
+        if (r) { const n = otherRegion(allowed, region, r); if (n) out.push(inRegion(n)); }
+        else if (g && g === segment) out.push(`What about ${SEGMENTS.find(x => x !== segment)}?`);
+        else if (allowed.length < 2 && /^where /.test(q)) continue;
+        else out.push(t);
+    }
+    return out;
+}
+
 export function ask(question: string, rows: GridRow[], ctx?: Context): Answer {
     const q = normalise(question), allowed = regionsIn(rows), scope = scopeName(rows);
     if (!q) return blank("unknown", "Ask a question", ["Type a question about customers, cards, spend or risk."], SUGGESTIONS.slice(0, 3), scope);
@@ -381,5 +399,5 @@ export function ask(question: string, rows: GridRow[], ctx?: Context): Answer {
     const p = best.run(d), sc = [useR || scope, useS].filter(Boolean).join(" · ");
     if (p.status === "nodata") return { ...blank("nodata", "Not enough data", [year ? `There is no data for ${year}. Card spend runs from December 2023 to November 2026.` : `There are too few customers in ${sc} to answer safely.`], SUGGESTIONS.slice(0, 2), sc), context: ctx };
     return { status: "answer", topic: best.id, title: p.title || "", scope: sc, lines: p.lines || [], bars: p.bars, barTitle: p.barTitle, line: p.line, hidden: d.hidden,
-        notes: d.notes, dax: d.dax, follow: FOLLOW[best.id] || [], rowsRead: d.read, context: { topic: best.id, region: useR, segment: useS } };
+        notes: d.notes, dax: d.dax, follow: followUps(best.id, allowed, useR, useS), rowsRead: d.read, context: { topic: best.id, region: useR, segment: useS } };
 }

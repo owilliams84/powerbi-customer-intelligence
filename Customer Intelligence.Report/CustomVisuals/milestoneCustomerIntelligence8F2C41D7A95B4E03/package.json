@@ -1,5 +1,5 @@
 {
-		"version": "1.0.1.0",
+		"version": "1.0.2.0",
 		"author": {"name":"Milestone BI Limited","email":"milestone@milestonebi.com"},
 		"resources": [
 			{
@@ -8,7 +8,7 @@
 				"file": "resources/milestoneCustomerIntelligence8F2C41D7A95B4E03.pbiviz.json"
 			}
 		],
-		"visual": {"name":"milestoneCustomerIntelligence","displayName":"Milestone Customer Intelligence","guid":"milestoneCustomerIntelligence8F2C41D7A95B4E03","visualClassName":"Visual","version":"1.0.1.0","description":"Customer dots and a rules-based assistant for the Customer Intelligence report.","supportUrl":"https://www.milestonebi.com/","gitHubUrl":"https://github.com/owilliams84/powerbi-customer-intelligence"},
+		"visual": {"name":"milestoneCustomerIntelligence","displayName":"Milestone Customer Intelligence","guid":"milestoneCustomerIntelligence8F2C41D7A95B4E03","visualClassName":"Visual","version":"1.0.2.0","description":"Customer dots and a rules-based assistant for the Customer Intelligence report.","supportUrl":"https://www.milestonebi.com/","gitHubUrl":"https://github.com/owilliams84/powerbi-customer-intelligence"},
 		"metadata": {
 			"pbivizjson": {
 				"resourceId": "rId0"

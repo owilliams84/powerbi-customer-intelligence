@@ -63,4 +63,11 @@ for (const id in Q) for (const q of Q[id]) for (const x of ask(q, grid).dax) { f
 total += section("DAX references");
 for (const f of readdirSync(join(here, "../src"))) check(!/el\("form"|onsubmit/.test(readFileSync(join(here, "../src", f), "utf8")), `${f} uses a form, which Power BI blocks`);
 total += section("Power BI sandbox");
+
+// 7. Suggested questions: never the region on screen, never one outside the person's access, and always answerable.
+for (const role of ["", ...REGIONS]) { const rows = role ? grid.filter(x => x.region === role) : grid, seen = role ? [undefined] : [undefined, ...REGIONS];
+    for (const id in Q) for (const r of seen) { const base = ask(Q[id][0], rows), a = r ? ask(`What about in ${r}?`, rows, base.context) : base;
+        for (const t of a.follow) { const named = REGIONS.filter(x => t.includes(x)); check(!named.includes(a.context.region) && named.every(x => !role && x !== role), `${role || "All"}/${id}/${r}: suggests "${t}"`);
+            const b = ask(t, rows, a.context); check(b.status === "answer", `${role || "All"}/${id}: "${t}" gave ${b.status}`); } } }
+total += section("Suggested questions");
 if (bad.length) { console.log("\nFAILED\n" + bad.join("\n")); process.exit(1); } console.log(`All ${total} checks passed.`);

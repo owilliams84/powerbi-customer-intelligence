@@ -1,5 +1,5 @@
 import { clear, el, mark, rich, svg } from "./dom";
-import { Answer, ask, Context, gbp, GridRow, monthLabel, scopeName, SUGGESTIONS } from "./engine";
+import { Answer, ask, Context, gbp, GridRow, monthLabel, otherRegion, regionsIn, scopeName, SUGGESTIONS } from "./engine";
 
 export class AskView {
     private root: HTMLElement; private thread: HTMLElement; private input: HTMLInputElement; private access: HTMLElement; private rows: GridRow[] = []; private ctx?: Context; private sig = "";
@@ -23,7 +23,7 @@ export class AskView {
         if (sig !== this.sig) { this.sig = sig; this.ctx = undefined; clear(this.thread); this.empty(); }
     }
     resize(w: number, h: number) { this.root.classList.toggle("ci-small", w < 900 || h < 520); }
-    private empty() { const e = el("div", "ci-empty", undefined, this.thread); el("p", "", this.rows.length ? "Pick a question on the left, or type your own below. You can follow up with something like \"What about in Scotland?\"" : "No rows reached this visual. Refresh the report, or check your access.", e); }
+    private empty() { const r = otherRegion(regionsIn(this.rows)), eg = r ? `in ${r}` : "Digital natives", e = el("div", "ci-empty", undefined, this.thread); el("p", "", this.rows.length ? `Pick a question on the left, or type your own below. You can follow up with something like "What about ${eg}?"` : "No rows reached this visual. Refresh the report, or check your access.", e); }
     submit(text: string) {
         const q = text.trim(); if (!q) return; this.input.value = "";
         const t0 = performance.now(), a = ask(q, this.rows, this.ctx), ms = performance.now() - t0; this.ctx = a.context || this.ctx;
