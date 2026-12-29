@@ -1,0 +1,5 @@
+/// Sees Wales & NI only.
+role 'Wales & NI'
+	modelPermission: read
+
+	tablePermission Region = 'Region'[Region] = "Wales & NI"

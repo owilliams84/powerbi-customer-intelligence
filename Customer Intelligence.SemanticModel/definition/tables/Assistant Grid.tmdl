@@ -1,0 +1,174 @@
+/// Group totals for the Ask page. Several grains are stacked and told apart by Kind, so never add across kinds. It has no customer key.
+table 'Assistant Grid'
+	lineageTag: 69f9cc8c-6704-5f24-91bf-49472aa5bf6c
+
+	column Kind
+		dataType: string
+		isHidden
+		lineageTag: 4cd8d464-e04f-5cd0-8a91-446f3c7dceb9
+		summarizeBy: none
+		sourceColumn: Kind
+
+	column Region
+		dataType: string
+		isHidden
+		lineageTag: b7829c3f-b943-54c8-8403-f0dce03610f7
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Segment
+		dataType: string
+		isHidden
+		lineageTag: 7a26c3d1-b4e5-5de3-b106-d5cd4ff489cb
+		summarizeBy: none
+		sourceColumn: Segment
+
+	column Tier
+		dataType: string
+		isHidden
+		lineageTag: 89624f5d-ac4e-5e7e-9d4c-8860abc3e449
+		summarizeBy: none
+		sourceColumn: Tier
+
+	column 'Age Band'
+		dataType: string
+		isHidden
+		lineageTag: 3cb00f09-3bac-54fb-b80c-ef5d8645b91f
+		summarizeBy: none
+		sourceColumn: AgeBand
+
+	column Products
+		dataType: string
+		isHidden
+		lineageTag: ba4dfa60-ae12-5ff5-b468-a8cec08f8634
+		summarizeBy: none
+		sourceColumn: Products
+
+	column Digital
+		dataType: string
+		isHidden
+		lineageTag: 9166ffbb-f15f-5fe2-b6d8-7757954b14c1
+		summarizeBy: none
+		sourceColumn: Digital
+
+	column Card
+		dataType: string
+		isHidden
+		lineageTag: f04d0937-9b15-5f8a-97aa-f6e636a25d10
+		summarizeBy: none
+		sourceColumn: Card
+
+	column Month
+		dataType: string
+		isHidden
+		lineageTag: be5ccdb4-9cd6-5c61-a56f-9996da85e62d
+		summarizeBy: none
+		sourceColumn: Month
+
+	column 'Customers Value'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: f195b567-0455-56e1-a185-3ccacd140aa6
+		summarizeBy: none
+		sourceColumn: Customers
+
+	column 'At Risk Value'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 58d908f7-a8d5-5095-8e1d-71edabb27bcb
+		summarizeBy: none
+		sourceColumn: AtRisk
+
+	column 'Deposits Value'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 651be1f3-2b73-5a89-86fe-5a639f5e4384
+		summarizeBy: none
+		sourceColumn: Deposits
+
+	column 'Card Revenue Value'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 3e87ecd2-efad-5bdf-b5dd-1f3c2e496eec
+		summarizeBy: none
+		sourceColumn: CardRevenue
+
+	column 'Revenue At Risk Value'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 4c9baada-00bb-5f5d-af8f-5a717315b281
+		summarizeBy: none
+		sourceColumn: RevenueAtRisk
+
+	column 'Offer Uplift Value'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 781c634b-ff15-55ee-81db-4700eaae4128
+		summarizeBy: none
+		sourceColumn: OfferUplift
+
+	column 'Cards Value'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: c272fd86-8039-5476-9395-fb4a372a4be6
+		summarizeBy: none
+		sourceColumn: Cards
+
+	column 'Late Cards Value'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 5e784a7a-2176-5d78-a9ed-7439f9e73094
+		summarizeBy: none
+		sourceColumn: LateCards
+
+	column 'Balance Value'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 3b4ec171-c403-5c8a-b8d3-5f0e16de865a
+		summarizeBy: none
+		sourceColumn: Balance
+
+	column 'Credit Limit Value'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 44991481-7457-5005-8042-6e251742a941
+		summarizeBy: none
+		sourceColumn: CreditLimit
+
+	column 'Spend Value'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: bdc84dab-90de-5f05-90ee-becc25afbb5e
+		summarizeBy: none
+		sourceColumn: Spend
+
+	column 'Payments Value'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 49f009bf-668b-5ed9-95cd-317bcf3f6da3
+		summarizeBy: none
+		sourceColumn: Payments
+
+	partition 'Assistant Grid' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "assistant_grid.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Kind", type text}, {"Region", type text}, {"Segment", type text}, {"Tier", type text}, {"AgeBand", type text}, {"Products", type text}, {"Digital", type text}, {"Card", type text}, {"Month", type text}, {"Customers", type number}, {"AtRisk", type number}, {"Deposits", type number}, {"CardRevenue", type number}, {"RevenueAtRisk", type number}, {"OfferUplift", type number}, {"Cards", type number}, {"LateCards", type number}, {"Balance", type number}, {"CreditLimit", type number}, {"Spend", type number}, {"Payments", type number}}, "en-GB")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

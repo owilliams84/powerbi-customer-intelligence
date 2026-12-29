@@ -1,0 +1,53 @@
+/// Card spend by region, card and month.
+table Spend
+	lineageTag: 7443a49e-b644-5769-aff6-759d4c20a34a
+
+	column Region
+		dataType: string
+		isHidden
+		lineageTag: 405c6283-0b92-541f-b10a-30bdd14c5314
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Card
+		dataType: string
+		isHidden
+		lineageTag: 5be1ac27-d7a7-5843-b613-18786220ef82
+		summarizeBy: none
+		sourceColumn: Card
+
+	column Month
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: b509a1bf-fc9a-5d03-9b4e-5c11bcf498fa
+		summarizeBy: none
+		sourceColumn: Month
+
+	column 'Spend Amount'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: abc11acd-9744-5d07-942f-35bc857cdcb0
+		summarizeBy: none
+		sourceColumn: Spend
+
+	column 'Payment Count'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 58799767-e8a9-5ebe-990e-aab70988b0a1
+		summarizeBy: none
+		sourceColumn: Payments
+
+	partition Spend = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "spend.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Region", type text}, {"Card", type text}, {"Month", type date}, {"Spend", type number}, {"Payments", Int64.Type}}, "en-GB")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

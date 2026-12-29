@@ -1,0 +1,27 @@
+relationship 39d64c56-341b-521f-97d5-4e6e71ab816d
+	fromColumn: Customer.Region
+	toColumn: Region.Region
+
+relationship d70c8977-e8f0-529c-8003-d00930b2a148
+	fromColumn: Spend.Region
+	toColumn: Region.Region
+
+relationship b10f8114-187b-54a5-b810-6d511830fb75
+	fromColumn: 'Assistant Grid'.Region
+	toColumn: Region.Region
+
+relationship 43ced559-0a77-5b1c-bb24-2f61468ea858
+	fromColumn: Holding.'Customer Key'
+	toColumn: Customer.'Customer Key'
+
+relationship 47769553-c7d6-55f8-96e3-5794263731fa
+	fromColumn: Holding.Card
+	toColumn: Card.Card
+
+relationship a8db572e-6245-5ad0-ad21-94d11a6002b0
+	fromColumn: Spend.Card
+	toColumn: Card.Card
+
+relationship f392ac5b-67ac-5a82-905a-04bbe72221fb
+	fromColumn: Spend.Month
+	toColumn: Month.Month

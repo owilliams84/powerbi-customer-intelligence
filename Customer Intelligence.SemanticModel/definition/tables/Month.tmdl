@@ -1,0 +1,37 @@
+/// Thirty-six months, December 2023 to November 2026.
+table Month
+	lineageTag: 864cb945-7f47-5ff0-a20a-99574b354535
+
+	column Month
+		dataType: dateTime
+		isKey
+		formatString: mmm yyyy
+		lineageTag: 1f81a884-00c4-5ca9-808d-d0295e6e0e82
+		summarizeBy: none
+		sourceColumn: Month
+
+	column 'Month Label'
+		dataType: string
+		lineageTag: 0edcf947-5ed5-5073-839c-93bcaf51077a
+		summarizeBy: none
+		sourceColumn: MonthLabel
+		sortByColumn: Month
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: c3a5f1c3-e8c9-5e63-bc03-b4a3317a4ec3
+		summarizeBy: none
+		sourceColumn: Year
+
+	partition Month = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "month.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Month", type date}, {"MonthLabel", type text}, {"Year", Int64.Type}}, "en-GB")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

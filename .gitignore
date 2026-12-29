@@ -1,0 +1,13 @@
+.pbi/
+**/.pbi/
+localSettings.json
+**/localSettings.json
+cache.abf
+diagramLayout.json
+*.pbix
+node_modules/
+.tmp/
+webpack.statistics.*
+__pycache__/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,5 @@
+/// Sees London only.
+role London
+	modelPermission: read
+
+	tablePermission Region = 'Region'[Region] = "London"

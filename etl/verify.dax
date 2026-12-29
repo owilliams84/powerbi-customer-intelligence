@@ -1,0 +1,10 @@
+// Paste into DAX query view after a refresh. Each Actual should match its Expected.
+EVALUATE
+UNION(
+    ROW("Check", "Customers", "Expected", 24000, "Actual", [Customers]),
+    ROW("Check", "Customers at risk", "Expected", 2910, "Actual", [Customers At Risk]),
+    ROW("Check", "Deposits", "Expected", 833804498, "Actual", [Deposits]),
+    ROW("Check", "Card revenue", "Expected", 2109539.74, "Actual", [Card Revenue]),
+    ROW("Check", "Spend, last 12 months", "Expected", 278226039.75, "Actual", [Spend Last 12 Months]),
+    ROW("Check", "London customers at risk", "Expected", 722, "Actual", CALCULATE([Customers At Risk], 'Region'[Region] = "London"))
+)

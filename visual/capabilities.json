@@ -1,0 +1,14 @@
+{
+  "dataRoles": [
+    { "name": "fields", "displayName": "Fields", "kind": "Grouping" },
+    { "name": "values", "displayName": "Values", "kind": "Measure" }
+  ],
+  "dataViewMappings": [
+    { "table": { "rows": { "select": [ { "for": { "in": "fields" } }, { "for": { "in": "values" } } ], "dataReductionAlgorithm": { "window": { "count": 30000 } } } } }
+  ],
+  "objects": {},
+  "privileges": [],
+  "supportsKeyboardFocus": true,
+  "supportsLandingPage": true,
+  "suppressDefaultTitle": true
+}

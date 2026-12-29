@@ -1,0 +1,13 @@
+Card,CardType,CardSort
+Everyday Debit,Debit,1
+Student Debit,Debit,2
+Premier Debit,Debit,3
+Classic Credit,Credit,4
+Cashback Credit,Credit,5
+Low Rate Credit,Credit,6
+Balance Transfer,Credit,7
+Travel Credit,Credit,8
+Rewards Gold,Credit,9
+Premier World,Credit,10
+Credit Builder,Credit,11
+Prepaid Travel,Prepaid,12

@@ -1,0 +1,54 @@
+/// One row per card held by a customer.
+table Holding
+	lineageTag: 1aa0b626-0a10-5a0c-8385-1023b8ba870d
+
+	column 'Customer Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 49e10f14-f45f-57dd-8dfd-befdcc1460b5
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column Card
+		dataType: string
+		isHidden
+		lineageTag: e569ac2a-0259-54a1-8aec-bc284869dd99
+		summarizeBy: none
+		sourceColumn: Card
+
+	column 'Limit Amount'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 29f68fc1-56ea-5391-82bc-9e62d15593b0
+		summarizeBy: none
+		sourceColumn: CreditLimit
+
+	column 'Balance Amount'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 03827a0b-6086-5d1f-81da-59425455712d
+		summarizeBy: none
+		sourceColumn: Balance
+
+	column 'Late Flag'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 2a215701-50c9-58c0-848d-19e474afef8e
+		summarizeBy: none
+		sourceColumn: Late30
+
+	partition Holding = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "holding.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"CustomerKey", Int64.Type}, {"Card", type text}, {"CreditLimit", type number}, {"Balance", type number}, {"Late30", Int64.Type}}, "en-GB")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

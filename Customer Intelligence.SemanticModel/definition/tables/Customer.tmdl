@@ -1,0 +1,100 @@
+/// One row per synthetic customer. No names or contact details exist anywhere in this project.
+table Customer
+	lineageTag: c24b8d86-31ea-5900-b728-02e75e22204b
+
+	/// A row number. It gives the dots page its grain and means nothing else.
+	column 'Customer Key'
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 914b34c2-061a-5317-97b1-dc3530187cf9
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column Region
+		dataType: string
+		lineageTag: 094c5473-458d-509c-98b8-532a69d87416
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Segment
+		dataType: string
+		lineageTag: d5bb5c9d-baf8-587c-a078-eeb867a24e2b
+		summarizeBy: none
+		sourceColumn: Segment
+
+	column Tier
+		dataType: string
+		lineageTag: 82a61e1d-bec2-564f-8c3b-fbc536c3013f
+		summarizeBy: none
+		sourceColumn: Tier
+
+	column 'Age Band'
+		dataType: string
+		lineageTag: 4af94cdc-403a-5f6e-b3eb-acb518b1acde
+		summarizeBy: none
+		sourceColumn: AgeBand
+
+	column Products
+		dataType: int64
+		formatString: 0
+		lineageTag: f0b7a85d-2f29-5229-af93-750eb29c337b
+		summarizeBy: none
+		sourceColumn: Products
+
+	column Digital
+		dataType: string
+		lineageTag: ff702248-8d2b-5f06-84e5-7fba3421ee3a
+		summarizeBy: none
+		sourceColumn: Digital
+
+	/// 1 if the customer might leave. Planted when the data was generated, not predicted by a model.
+	column 'At Risk Flag'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0ad746e5-2cba-5645-bb31-5d5fe919987b
+		summarizeBy: none
+		sourceColumn: AtRisk
+
+	column 'Deposits Amount'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 24161835-bae3-5fc5-bab4-6710f6445150
+		summarizeBy: none
+		sourceColumn: Deposits
+
+	column 'Card Revenue Amount'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 04bc502a-565d-5c3a-97ff-ef0ed27853a2
+		summarizeBy: none
+		sourceColumn: CardRevenue
+
+	column 'Next Card'
+		dataType: string
+		lineageTag: 2c64ff90-0935-5186-8d74-704c4cde520b
+		summarizeBy: none
+		sourceColumn: NextCard
+
+	column 'Offer Uplift Amount'
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 2bf57bc2-61c1-5acd-a092-d3503a1b2c94
+		summarizeBy: none
+		sourceColumn: OfferUplift
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "customer.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"CustomerKey", Int64.Type}, {"Region", type text}, {"Segment", type text}, {"Tier", type text}, {"AgeBand", type text}, {"Products", Int64.Type}, {"Digital", type text}, {"AtRisk", Int64.Type}, {"Deposits", type number}, {"CardRevenue", type number}, {"NextCard", type text}, {"OfferUplift", type number}}, "en-GB")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

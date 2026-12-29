@@ -1,0 +1,5 @@
+/// Sees South only.
+role South
+	modelPermission: read
+
+	tablePermission Region = 'Region'[Region] = "South"

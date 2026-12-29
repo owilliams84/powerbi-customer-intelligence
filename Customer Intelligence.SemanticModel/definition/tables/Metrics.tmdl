@@ -1,0 +1,220 @@
+/// Every measure lives here.
+table Metrics
+	lineageTag: fa6638c1-3e04-50b7-9c41-a5d51de29616
+
+	/// Number of customers.
+	measure Customers = COUNTROWS('Customer')
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 86d6937a-17a9-507a-a445-8587546db23d
+
+	/// Customers flagged as likely to leave.
+	measure 'Customers At Risk' = SUM('Customer'[At Risk Flag])
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 95f7a47c-9a7f-579d-8c04-943595a9947f
+
+	/// Share of customers who might leave.
+	measure 'Risk Rate' = DIVIDE([Customers At Risk], [Customers])
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: 3809e1a7-ce59-537c-9b09-f6c2a16103eb
+
+	/// Total deposits.
+	measure Deposits = SUM('Customer'[Deposits Amount])
+		formatString: "£"#,0
+		displayFolder: Customers
+		lineageTag: 8ae74181-8c07-5a08-bbe0-320b9df2f0d3
+
+	/// Card revenue a year.
+	measure 'Card Revenue' = SUM('Customer'[Card Revenue Amount])
+		formatString: "£"#,0
+		displayFolder: Customers
+		lineageTag: d7114e77-e65a-592d-927b-7e6e3337f436
+
+	/// Yearly card revenue from customers who might leave.
+	measure 'Revenue At Risk' = CALCULATE([Card Revenue], KEEPFILTERS('Customer'[At Risk Flag] = 1))
+		formatString: "£"#,0
+		displayFolder: Customers
+		lineageTag: 05eb89bd-8faa-5e6c-8298-ef0c3f9d68a3
+
+	/// Possible extra spend a month if every customer accepted. A ceiling, not a forecast.
+	measure 'Offer Uplift' = SUM('Customer'[Offer Uplift Amount])
+		formatString: "£"#,0
+		displayFolder: Offers
+		lineageTag: b8850777-8901-5bab-8be4-a25c07a0bddf
+
+	/// Customers matched to a next card.
+	measure 'Customers With Offer' = CALCULATE([Customers], KEEPFILTERS('Customer'[Next Card] <> "No offer"))
+		formatString: #,0
+		displayFolder: Offers
+		lineageTag: 4ae39cce-fb4e-52c5-bfaf-e67052e74027
+
+	/// Cards held, of every type.
+	measure 'Cards Held' = COUNTROWS('Holding')
+		formatString: #,0
+		displayFolder: Cards
+		lineageTag: 0fca0693-0526-5bc2-a4d9-e7833339181a
+
+	/// Credit cards held.
+	measure 'Credit Cards Held' = CALCULATE([Cards Held], KEEPFILTERS('Card'[Card Type] = "Credit"))
+		formatString: #,0
+		displayFolder: Cards
+		lineageTag: 3e9a1f69-7f54-5693-a2f5-e53f41241045
+
+	/// Credit cards 30 or more days late.
+	measure 'Late Cards' = SUM('Holding'[Late Flag])
+		formatString: #,0
+		displayFolder: Cards
+		lineageTag: b7958a2b-121c-53a5-9d65-69d07f055184
+
+	/// Share of credit cards 30 or more days late.
+	measure 'Late Rate' = DIVIDE([Late Cards], [Credit Cards Held])
+		formatString: 0.0%
+		displayFolder: Cards
+		lineageTag: c5332b76-a5ca-581c-b2e9-5774014a8a7b
+
+	/// Money owed on credit cards.
+	measure 'Card Balance' = SUM('Holding'[Balance Amount])
+		formatString: "£"#,0
+		displayFolder: Cards
+		lineageTag: 201da88d-bb1b-57a1-8374-53d089153176
+
+	/// Total credit limits.
+	measure 'Credit Limit' = SUM('Holding'[Limit Amount])
+		formatString: "£"#,0
+		displayFolder: Cards
+		lineageTag: bd9c0010-ff68-51db-8e68-7d0e84a7b6df
+
+	/// Share of credit limits in use.
+	measure 'Limit Used' = DIVIDE([Card Balance], [Credit Limit])
+		formatString: 0.0%
+		displayFolder: Cards
+		lineageTag: 57cb5912-9040-59a8-b5b3-bd51316be61b
+
+	/// Card spend.
+	measure Spend = SUM('Spend'[Spend Amount])
+		formatString: "£"#,0
+		displayFolder: Spend
+		lineageTag: 198ffb07-f98a-5b04-9ac8-ad4d8ac58283
+
+	/// Number of card payments.
+	measure Payments = SUM('Spend'[Payment Count])
+		formatString: #,0
+		displayFolder: Spend
+		lineageTag: cfc0b6be-a7fb-5900-97a4-139df4c29fe2
+
+	/// Spend in the latest 12 months of data.
+	measure 'Spend Last 12 Months' = VAR LastMonth = CALCULATE(MAX('Month'[Month]), REMOVEFILTERS('Month')) RETURN CALCULATE([Spend], REMOVEFILTERS('Month'), 'Month'[Month] > EDATE(LastMonth, -12), 'Month'[Month] <= LastMonth)
+		formatString: "£"#,0
+		displayFolder: Spend
+		lineageTag: 40fb318b-96a9-5226-9373-2ccaa24ab1cd
+
+	/// Spend in the 12 months before that.
+	measure 'Spend Prior 12 Months' = VAR LastMonth = CALCULATE(MAX('Month'[Month]), REMOVEFILTERS('Month')) RETURN CALCULATE([Spend], REMOVEFILTERS('Month'), 'Month'[Month] > EDATE(LastMonth, -24), 'Month'[Month] <= EDATE(LastMonth, -12))
+		formatString: "£"#,0
+		displayFolder: Spend
+		lineageTag: 92b7b664-6de7-5c24-a1fe-1f566c7e06ba
+
+	/// Growth of the last 12 months on the 12 before.
+	measure 'Spend Growth' = DIVIDE([Spend Last 12 Months] - [Spend Prior 12 Months], [Spend Prior 12 Months])
+		formatString: 0.0%
+		displayFolder: Spend
+		lineageTag: 727e0103-fc91-5ea2-a587-498a7289e1d0
+
+	/// Feeds the Ask visual. Not for general use: it adds across grains.
+	measure 'Grid Customers' = SUM('Assistant Grid'[Customers Value])
+		isHidden
+		formatString: #,0
+		displayFolder: Assistant feed
+		lineageTag: 21528549-99dc-5dc2-b904-e6997f99a9ec
+
+	/// Feeds the Ask visual. Not for general use: it adds across grains.
+	measure 'Grid At Risk' = SUM('Assistant Grid'[At Risk Value])
+		isHidden
+		formatString: #,0
+		displayFolder: Assistant feed
+		lineageTag: b6e73ce6-6ceb-57f0-8efe-99b03c9099c9
+
+	/// Feeds the Ask visual. Not for general use: it adds across grains.
+	measure 'Grid Deposits' = SUM('Assistant Grid'[Deposits Value])
+		isHidden
+		formatString: "£"#,0
+		displayFolder: Assistant feed
+		lineageTag: 70bc2893-d1c3-57a3-9a2d-616f6612b716
+
+	/// Feeds the Ask visual. Not for general use: it adds across grains.
+	measure 'Grid Card Revenue' = SUM('Assistant Grid'[Card Revenue Value])
+		isHidden
+		formatString: "£"#,0
+		displayFolder: Assistant feed
+		lineageTag: 2f683dee-48db-5030-a6a6-979e66d52d74
+
+	/// Feeds the Ask visual. Not for general use: it adds across grains.
+	measure 'Grid Revenue At Risk' = SUM('Assistant Grid'[Revenue At Risk Value])
+		isHidden
+		formatString: "£"#,0
+		displayFolder: Assistant feed
+		lineageTag: f3370f3f-5a21-5a92-af72-13276c7617cf
+
+	/// Feeds the Ask visual. Not for general use: it adds across grains.
+	measure 'Grid Offer Uplift' = SUM('Assistant Grid'[Offer Uplift Value])
+		isHidden
+		formatString: "£"#,0
+		displayFolder: Assistant feed
+		lineageTag: 8b45cfff-3958-54c6-9b64-46c1ef0e1cee
+
+	/// Feeds the Ask visual. Not for general use: it adds across grains.
+	measure 'Grid Cards' = SUM('Assistant Grid'[Cards Value])
+		isHidden
+		formatString: #,0
+		displayFolder: Assistant feed
+		lineageTag: 2f2c1fa6-f81b-5009-803a-a461266a817c
+
+	/// Feeds the Ask visual. Not for general use: it adds across grains.
+	measure 'Grid Late Cards' = SUM('Assistant Grid'[Late Cards Value])
+		isHidden
+		formatString: #,0
+		displayFolder: Assistant feed
+		lineageTag: cbc069a6-1671-54aa-b1b6-8757a3e41622
+
+	/// Feeds the Ask visual. Not for general use: it adds across grains.
+	measure 'Grid Balance' = SUM('Assistant Grid'[Balance Value])
+		isHidden
+		formatString: "£"#,0
+		displayFolder: Assistant feed
+		lineageTag: 635a3ebb-408d-5190-be5b-43e3c1d4afa5
+
+	/// Feeds the Ask visual. Not for general use: it adds across grains.
+	measure 'Grid Credit Limit' = SUM('Assistant Grid'[Credit Limit Value])
+		isHidden
+		formatString: "£"#,0
+		displayFolder: Assistant feed
+		lineageTag: 06bdc328-ac3e-5750-be40-50ab449f81b2
+
+	/// Feeds the Ask visual. Not for general use: it adds across grains.
+	measure 'Grid Spend' = SUM('Assistant Grid'[Spend Value])
+		isHidden
+		formatString: "£"#,0
+		displayFolder: Assistant feed
+		lineageTag: e5f3c3c9-96fc-54c2-a01a-c994e5aef59d
+
+	/// Feeds the Ask visual. Not for general use: it adds across grains.
+	measure 'Grid Payments' = SUM('Assistant Grid'[Payments Value])
+		isHidden
+		formatString: #,0
+		displayFolder: Assistant feed
+		lineageTag: 6f3151bb-b3a3-5a51-a681-9d6a7fe5735e
+
+	column Blank
+		dataType: string
+		isHidden
+		lineageTag: 802cd14d-433f-5482-a8e2-a8665af62435
+		summarizeBy: none
+		sourceColumn: Blank
+
+	partition Metrics = m
+		mode: import
+		source = #table(type table [Blank = text], {})
+
+	annotation PBI_ResultType = Table

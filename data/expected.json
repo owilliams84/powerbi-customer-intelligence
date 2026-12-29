@@ -1,0 +1,735 @@
+{
+ "All": {
+  "customers": 24000,
+  "atRisk": 2910,
+  "revenueAtRisk": 190563.02000000002,
+  "revenue": 2109539.74,
+  "deposits": 833804498.0,
+  "risk_segment": {
+   "Budget builders": 0.15654157163591126,
+   "Cash and branch": 0.24910118130457112,
+   "Digital natives": 0.0999505195447798,
+   "Established savers": 0.04822245688137979,
+   "Growing families": 0.08011325782811458,
+   "Regular travellers": 0.06803005008347246
+  },
+  "risk_products": {
+   "1": 0.21455639768167634,
+   "2": 0.09523230357577232,
+   "3": 0.03926206244087039,
+   "4": 0.013964313421256789
+  },
+  "risk_age": {
+   "18-29": 0.121787267694741,
+   "30-44": 0.10610446821900567,
+   "45-59": 0.11702508960573477,
+   "60-74": 0.14200341491178145,
+   "75+": 0.15712033631108777
+  },
+  "risk_digital": {
+   "No": 0.17989748718589824,
+   "Yes": 0.09193175426535842
+  },
+  "depositShare": {
+   "Core": 0.08922246783082237,
+   "Plus": 0.16020129217388798,
+   "Premier": 0.34636635649331793,
+   "Private": 0.4042098835019717
+  },
+  "late": {
+   "Balance Transfer": 0.044135429262394194,
+   "Cashback Credit": 0.013597033374536464,
+   "Classic Credit": 0.021175726927939318,
+   "Credit Builder": 0.0850914205344585,
+   "Low Rate Credit": 0.014871563767462822,
+   "Premier World": 0.004705882352941176,
+   "Rewards Gold": 0.004178272980501393,
+   "Travel Credit": 0.010887772194304857
+  },
+  "limits": {
+   "Balance Transfer": 0.604331381133792,
+   "Cashback Credit": 0.2799985733568912,
+   "Classic Credit": 0.39898952750218575,
+   "Credit Builder": 0.6247917072221141,
+   "Low Rate Credit": 0.2838087209747873,
+   "Premier World": 0.2752090134060153,
+   "Rewards Gold": 0.2815629205921938,
+   "Travel Credit": 0.2848975291118707
+  },
+  "spend12": 278226039.75,
+  "growth": 0.09905502648774589,
+  "spendChange": {
+   "Balance Transfer": -89618.56999999983,
+   "Cashback Credit": 3884811.330000002,
+   "Classic Credit": 559666.9800000004,
+   "Credit Builder": 314048.51000000024,
+   "Everyday Debit": 10985329.889999986,
+   "Low Rate Credit": 235987.22999999858,
+   "Premier Debit": 2639195.6099999994,
+   "Premier World": 1083067.2799999993,
+   "Prepaid Travel": 107091.34000000008,
+   "Rewards Gold": 1691766.3900000006,
+   "Student Debit": 474465.0099999998,
+   "Travel Credit": 3189992.369999999
+  },
+  "forecast": [
+   27722059.049276084,
+   21978750.881994892,
+   21889571.21615847,
+   24027647.828214224,
+   24531375.333554946,
+   25268680.651417207
+  ],
+  "offer": {
+   "Cashback Credit": 384338.08999999997,
+   "Classic Credit": 113526.1,
+   "Credit Builder": 43582.38,
+   "Low Rate Credit": 57797.22,
+   "Premier World": 58866.73,
+   "Rewards Gold": 137079.87,
+   "Travel Credit": 192404.66
+  },
+  "cards": {
+   "Balance Transfer": 1654,
+   "Cashback Credit": 4045,
+   "Classic Credit": 3164,
+   "Credit Builder": 1422,
+   "Everyday Debit": 20304,
+   "Low Rate Credit": 2219,
+   "Premier Debit": 1932,
+   "Premier World": 425,
+   "Prepaid Travel": 814,
+   "Rewards Gold": 1436,
+   "Student Debit": 1764,
+   "Travel Credit": 2388
+  }
+ },
+ "London": {
+  "customers": 5398,
+  "atRisk": 722,
+  "revenueAtRisk": 47665.5,
+  "revenue": 472898.32,
+  "deposits": 175513084.0,
+  "risk_segment": {
+   "Budget builders": 0.1717171717171717,
+   "Cash and branch": 0.24739884393063583,
+   "Digital natives": 0.11229946524064172,
+   "Established savers": 0.05778491171749599,
+   "Growing families": 0.09933774834437085,
+   "Regular travellers": 0.08538899430740038
+  },
+  "risk_products": {
+   "1": 0.2379746835443038,
+   "2": 0.10830704521556257,
+   "3": 0.041666666666666664,
+   "4": 0.0106951871657754
+  },
+  "risk_age": {
+   "18-29": 0.13695090439276486,
+   "30-44": 0.12612612612612611,
+   "45-59": 0.1218925421010425,
+   "60-74": 0.1481958762886598,
+   "75+": 0.1643835616438356
+  },
+  "risk_digital": {
+   "No": 0.19466515323496028,
+   "Yes": 0.10423542354235424
+  },
+  "depositShare": {
+   "Core": 0.09812548789809881,
+   "Plus": 0.15843990867370322,
+   "Premier": 0.36426562363863424,
+   "Private": 0.3791689797895637
+  },
+  "late": {
+   "Balance Transfer": 0.04568527918781726,
+   "Cashback Credit": 0.014285714285714285,
+   "Classic Credit": 0.02127659574468085,
+   "Credit Builder": 0.09090909090909091,
+   "Low Rate Credit": 0.014344262295081968,
+   "Premier World": 0.011494252873563218,
+   "Rewards Gold": 0.003134796238244514,
+   "Travel Credit": 0.009652509652509652
+  },
+  "limits": {
+   "Balance Transfer": 0.5838888351393189,
+   "Cashback Credit": 0.2836073522499567,
+   "Classic Credit": 0.39296528882962706,
+   "Credit Builder": 0.6228184281842818,
+   "Low Rate Credit": 0.29118987830790033,
+   "Premier World": 0.26930975555390446,
+   "Rewards Gold": 0.2750195654604405,
+   "Travel Credit": 0.28177926732147596
+  },
+  "spend12": 62284992.7,
+  "growth": 0.08993276604620659,
+  "spendChange": {
+   "Balance Transfer": -27180.65000000008,
+   "Cashback Credit": 811509.9899999993,
+   "Classic Credit": 88943.22999999998,
+   "Credit Builder": 72690.86000000004,
+   "Everyday Debit": 2233201.550000008,
+   "Low Rate Credit": 46786.659999999916,
+   "Premier Debit": 566217.1799999988,
+   "Premier World": 196850.16000000015,
+   "Prepaid Travel": 23576.929999999964,
+   "Rewards Gold": 344661.3499999996,
+   "Student Debit": 105216.61999999988,
+   "Travel Credit": 676798.7900000005
+  },
+  "forecast": [
+   6155424.103168958,
+   4905815.40214539,
+   4858871.376650104,
+   5365417.7168646995,
+   5460034.725788532,
+   5653374.465869257
+  ],
+  "offer": {
+   "Cashback Credit": 81803.25,
+   "Classic Credit": 24347.58,
+   "Credit Builder": 9738.42,
+   "Low Rate Credit": 12092.84,
+   "Premier World": 8851.17,
+   "Rewards Gold": 29180.68,
+   "Travel Credit": 41913.55
+  },
+  "cards": {
+   "Balance Transfer": 394,
+   "Cashback Credit": 910,
+   "Classic Credit": 705,
+   "Credit Builder": 352,
+   "Everyday Debit": 4579,
+   "Low Rate Credit": 488,
+   "Premier Debit": 420,
+   "Premier World": 87,
+   "Prepaid Travel": 188,
+   "Rewards Gold": 319,
+   "Student Debit": 399,
+   "Travel Credit": 518
+  }
+ },
+ "Midlands": {
+  "customers": 4576,
+  "atRisk": 563,
+  "revenueAtRisk": 36608.119999999995,
+  "revenue": 399826.63,
+  "deposits": 156496138.0,
+  "risk_segment": {
+   "Budget builders": 0.17609391675560299,
+   "Cash and branch": 0.25316455696202533,
+   "Digital natives": 0.10455764075067024,
+   "Established savers": 0.04725897920604915,
+   "Growing families": 0.07426160337552742,
+   "Regular travellers": 0.057692307692307696
+  },
+  "risk_products": {
+   "1": 0.2193877551020408,
+   "2": 0.09231762427372499,
+   "3": 0.037467700258397935,
+   "4": 0.0081799591002045
+  },
+  "risk_age": {
+   "18-29": 0.14102564102564102,
+   "30-44": 0.10325047801147227,
+   "45-59": 0.12275731822474033,
+   "60-74": 0.1290824261275272,
+   "75+": 0.15176151761517614
+  },
+  "risk_digital": {
+   "No": 0.1813368630046327,
+   "Yes": 0.09429037520391517
+  },
+  "depositShare": {
+   "Core": 0.09563202128349008,
+   "Plus": 0.1476602700572713,
+   "Premier": 0.36167704023469255,
+   "Private": 0.39503066842454604
+  },
+  "late": {
+   "Balance Transfer": 0.04195804195804196,
+   "Cashback Credit": 0.014304291287386216,
+   "Classic Credit": 0.027914614121510674,
+   "Credit Builder": 0.0963855421686747,
+   "Low Rate Credit": 0.009280742459396751,
+   "Premier World": 0.011764705882352941,
+   "Rewards Gold": 0.007692307692307693,
+   "Travel Credit": 0.01160092807424594
+  },
+  "limits": {
+   "Balance Transfer": 0.6048941502341225,
+   "Cashback Credit": 0.2791151352432093,
+   "Classic Credit": 0.3992860323586166,
+   "Credit Builder": 0.6405038759689923,
+   "Low Rate Credit": 0.28121028487285493,
+   "Premier World": 0.2779815589648226,
+   "Rewards Gold": 0.28472663298448214,
+   "Travel Credit": 0.2897829174274701
+  },
+  "spend12": 52494187.2,
+  "growth": 0.10695846955631727,
+  "spendChange": {
+   "Balance Transfer": -12352.219999999972,
+   "Cashback Credit": 788560.1799999997,
+   "Classic Credit": 135086.6399999999,
+   "Credit Builder": 59238.98999999993,
+   "Everyday Debit": 2269501.620000001,
+   "Low Rate Credit": 48984.8899999999,
+   "Premier Debit": 535085.8199999994,
+   "Premier World": 235252.04000000027,
+   "Prepaid Travel": 25444.93000000005,
+   "Rewards Gold": 327601.39999999944,
+   "Student Debit": 92669.76000000024,
+   "Travel Credit": 567110.7500000005
+  },
+  "forecast": [
+   5232860.137828542,
+   4112377.2703354033,
+   4124303.5301905563,
+   4558996.966638778,
+   4656420.3594052605,
+   4808746.910806076
+  ],
+  "offer": {
+   "Cashback Credit": 78336.4,
+   "Classic Credit": 21294.579999999998,
+   "Credit Builder": 8465.15,
+   "Low Rate Credit": 10091.029999999999,
+   "Premier World": 8560.2,
+   "Rewards Gold": 30396.370000000006,
+   "Travel Credit": 39572.16
+  },
+  "cards": {
+   "Balance Transfer": 286,
+   "Cashback Credit": 769,
+   "Classic Credit": 609,
+   "Credit Builder": 249,
+   "Everyday Debit": 3890,
+   "Low Rate Credit": 431,
+   "Premier Debit": 373,
+   "Premier World": 85,
+   "Prepaid Travel": 164,
+   "Rewards Gold": 260,
+   "Student Debit": 313,
+   "Travel Credit": 431
+  }
+ },
+ "North": {
+  "customers": 5052,
+  "atRisk": 600,
+  "revenueAtRisk": 37927.880000000005,
+  "revenue": 443325.45999999996,
+  "deposits": 167035704.0,
+  "risk_segment": {
+   "Budget builders": 0.14720314033366044,
+   "Cash and branch": 0.25211097708082025,
+   "Digital natives": 0.10080183276059565,
+   "Established savers": 0.036741214057507986,
+   "Growing families": 0.07954545454545454,
+   "Regular travellers": 0.06765327695560254
+  },
+  "risk_products": {
+   "1": 0.2090364725095264,
+   "2": 0.10114942528735632,
+   "3": 0.03391684901531729,
+   "4": 0.016042780748663103
+  },
+  "risk_age": {
+   "18-29": 0.13209302325581396,
+   "30-44": 0.10478497880072683,
+   "45-59": 0.10521739130434783,
+   "60-74": 0.1450980392156863,
+   "75+": 0.12895377128953772
+  },
+  "risk_digital": {
+   "No": 0.1744186046511628,
+   "Yes": 0.09003601440576231
+  },
+  "depositShare": {
+   "Core": 0.09132013476591808,
+   "Plus": 0.17360979302963875,
+   "Premier": 0.3610031302050249,
+   "Private": 0.37406694199941826
+  },
+  "late": {
+   "Balance Transfer": 0.047752808988764044,
+   "Cashback Credit": 0.01366742596810934,
+   "Classic Credit": 0.016467065868263474,
+   "Credit Builder": 0.07766990291262135,
+   "Low Rate Credit": 0.010638297872340425,
+   "Premier World": 0.0,
+   "Rewards Gold": 0.003246753246753247,
+   "Travel Credit": 0.0038535645472061657
+  },
+  "limits": {
+   "Balance Transfer": 0.6132265542676502,
+   "Cashback Credit": 0.28416056166056164,
+   "Classic Credit": 0.4058920689812076,
+   "Credit Builder": 0.6144955357142857,
+   "Low Rate Credit": 0.28267523785034715,
+   "Premier World": 0.27932148242203,
+   "Rewards Gold": 0.2739179132526498,
+   "Travel Credit": 0.2823502505633471
+  },
+  "spend12": 59099433.050000004,
+  "growth": 0.09467586103238412,
+  "spendChange": {
+   "Balance Transfer": -22535.640000000014,
+   "Cashback Credit": 834084.6500000004,
+   "Classic Credit": 99113.16000000015,
+   "Credit Builder": 66319.09999999998,
+   "Everyday Debit": 2251813.09,
+   "Low Rate Credit": 38399.81000000029,
+   "Premier Debit": 454348.2199999988,
+   "Premier World": 226696.60999999987,
+   "Prepaid Travel": 18216.869999999966,
+   "Rewards Gold": 361313.5299999998,
+   "Student Debit": 84133.96999999997,
+   "Travel Credit": 699463.3000000003
+  },
+  "forecast": [
+   5908511.909033467,
+   4649729.63197717,
+   4634236.717356254,
+   5123393.7424279535,
+   5181555.731873567,
+   5322346.82188149
+  ],
+  "offer": {
+   "Cashback Credit": 82325.77,
+   "Classic Credit": 24467.5,
+   "Credit Builder": 9067.16,
+   "Low Rate Credit": 11541.86,
+   "Premier World": 17272.58,
+   "Rewards Gold": 28134.129999999997,
+   "Travel Credit": 40571.770000000004
+  },
+  "cards": {
+   "Balance Transfer": 356,
+   "Cashback Credit": 878,
+   "Classic Credit": 668,
+   "Credit Builder": 309,
+   "Everyday Debit": 4286,
+   "Low Rate Credit": 470,
+   "Premier Debit": 399,
+   "Premier World": 90,
+   "Prepaid Travel": 164,
+   "Rewards Gold": 308,
+   "Student Debit": 367,
+   "Travel Credit": 519
+  }
+ },
+ "Scotland": {
+  "customers": 2342,
+  "atRisk": 236,
+  "revenueAtRisk": 16126.23,
+  "revenue": 208168.98,
+  "deposits": 89775766.0,
+  "risk_segment": {
+   "Budget builders": 0.12317327766179541,
+   "Cash and branch": 0.228287841191067,
+   "Digital natives": 0.07258064516129033,
+   "Established savers": 0.053003533568904596,
+   "Growing families": 0.05169340463458111,
+   "Regular travellers": 0.05737704918032787
+  },
+  "risk_products": {
+   "1": 0.17365967365967366,
+   "2": 0.07995079950799508,
+   "3": 0.043478260869565216,
+   "4": 0.01556420233463035
+  },
+  "risk_age": {
+   "18-29": 0.08281573498964803,
+   "30-44": 0.08485639686684072,
+   "45-59": 0.1056338028169014,
+   "60-74": 0.12912912912912913,
+   "75+": 0.14583333333333334
+  },
+  "risk_digital": {
+   "No": 0.155,
+   "Yes": 0.07263294422827497
+  },
+  "depositShare": {
+   "Core": 0.07396688767879742,
+   "Plus": 0.170955578368443,
+   "Premier": 0.3371364272180089,
+   "Private": 0.41794110673475066
+  },
+  "late": {
+   "Balance Transfer": 0.015463917525773196,
+   "Cashback Credit": 0.015873015873015872,
+   "Classic Credit": 0.01694915254237288,
+   "Credit Builder": 0.09352517985611511,
+   "Low Rate Credit": 0.01702127659574468,
+   "Premier World": 0.0,
+   "Rewards Gold": 0.0,
+   "Travel Credit": 0.00816326530612245
+  },
+  "limits": {
+   "Balance Transfer": 0.5836404732134269,
+   "Cashback Credit": 0.2847187825483162,
+   "Classic Credit": 0.37702809215844785,
+   "Credit Builder": 0.6215882967607106,
+   "Low Rate Credit": 0.27666913241044067,
+   "Premier World": 0.27797097759674133,
+   "Rewards Gold": 0.2795104774991412,
+   "Travel Credit": 0.2732151933511917
+  },
+  "spend12": 26786098.79,
+  "growth": 0.14042966416833225,
+  "spendChange": {
+   "Balance Transfer": -196.39999999999418,
+   "Cashback Credit": 397558.2100000002,
+   "Classic Credit": 91064.07999999996,
+   "Credit Builder": 35736.66000000003,
+   "Everyday Debit": 1569384.25,
+   "Low Rate Credit": 47581.7699999999,
+   "Premier Debit": 335843.7800000012,
+   "Premier World": 159060.30000000005,
+   "Prepaid Travel": 15337.919999999998,
+   "Rewards Gold": 193892.08999999985,
+   "Student Debit": 73748.62,
+   "Travel Credit": 379362.10999999987
+  },
+  "forecast": [
+   2710387.4269944057,
+   2180619.25584838,
+   2173232.099890136,
+   2350106.194736372,
+   2466252.9801804763,
+   2502724.171735106
+  ],
+  "offer": {
+   "Cashback Credit": 41860.899999999994,
+   "Classic Credit": 11520.49,
+   "Credit Builder": 4433.7699999999995,
+   "Low Rate Credit": 6656.38,
+   "Rewards Gold": 11569.030000000002,
+   "Travel Credit": 21189.489999999998
+  },
+  "cards": {
+   "Balance Transfer": 194,
+   "Cashback Credit": 378,
+   "Classic Credit": 295,
+   "Credit Builder": 139,
+   "Everyday Debit": 1966,
+   "Low Rate Credit": 235,
+   "Premier Debit": 187,
+   "Premier World": 51,
+   "Prepaid Travel": 86,
+   "Rewards Gold": 134,
+   "Student Debit": 189,
+   "Travel Credit": 245
+  }
+ },
+ "South": {
+  "customers": 4961,
+  "atRisk": 601,
+  "revenueAtRisk": 39869.38,
+  "revenue": 437573.67,
+  "deposits": 172530590.0,
+  "risk_segment": {
+   "Budget builders": 0.1545643153526971,
+   "Cash and branch": 0.2606060606060606,
+   "Digital natives": 0.08484848484848485,
+   "Established savers": 0.045060658578856154,
+   "Growing families": 0.08293460925039872,
+   "Regular travellers": 0.07170542635658915
+  },
+  "risk_products": {
+   "1": 0.21688654353562006,
+   "2": 0.0891566265060241,
+   "3": 0.03724604966139955,
+   "4": 0.01730769230769231
+  },
+  "risk_age": {
+   "18-29": 0.10451977401129943,
+   "30-44": 0.09683426443202979,
+   "45-59": 0.12802768166089964,
+   "60-74": 0.15020297699594046,
+   "75+": 0.19083969465648856
+  },
+  "risk_digital": {
+   "No": 0.18198090692124105,
+   "Yes": 0.09010654490106546
+  },
+  "depositShare": {
+   "Core": 0.08944716991925895,
+   "Plus": 0.16094054393484658,
+   "Premier": 0.3497679976634868,
+   "Private": 0.39984428848240766
+  },
+  "late": {
+   "Balance Transfer": 0.041666666666666664,
+   "Cashback Credit": 0.013002364066193853,
+   "Classic Credit": 0.022590361445783132,
+   "Credit Builder": 0.09285714285714286,
+   "Low Rate Credit": 0.020737327188940093,
+   "Premier World": 0.0,
+   "Rewards Gold": 0.006622516556291391,
+   "Travel Credit": 0.017374517374517374
+  },
+  "limits": {
+   "Balance Transfer": 0.6199757325729539,
+   "Cashback Credit": 0.27696603852816126,
+   "Classic Credit": 0.398552863137945,
+   "Credit Builder": 0.6419383697813121,
+   "Low Rate Credit": 0.2906398278693166,
+   "Premier World": 0.281021650879567,
+   "Rewards Gold": 0.2879387523352504,
+   "Travel Credit": 0.29805251568130253
+  },
+  "spend12": 58009921.04,
+  "growth": 0.09151304303235164,
+  "spendChange": {
+   "Balance Transfer": -20623.44000000006,
+   "Cashback Credit": 804093.0500000007,
+   "Classic Credit": 107832.60999999987,
+   "Credit Builder": 59936.810000000056,
+   "Everyday Debit": 2022971.9099999964,
+   "Low Rate Credit": 38756.30999999982,
+   "Premier Debit": 553308.8399999999,
+   "Premier World": 186885.44999999995,
+   "Prepaid Travel": 18826.900000000023,
+   "Rewards Gold": 339398.30000000075,
+   "Student Debit": 95345.0,
+   "Travel Credit": 656851.3699999996
+  },
+  "forecast": [
+   5777287.941187666,
+   4569502.4863534225,
+   4574021.535908794,
+   4951185.648835409,
+   5061935.681377643,
+   5208458.111012046
+  ],
+  "offer": {
+   "Cashback Credit": 77192.45000000001,
+   "Classic Credit": 23564.489999999998,
+   "Credit Builder": 8866.32,
+   "Low Rate Credit": 12685.490000000002,
+   "Premier World": 16662.670000000002,
+   "Rewards Gold": 28503.160000000003,
+   "Travel Credit": 35870.49
+  },
+  "cards": {
+   "Balance Transfer": 312,
+   "Cashback Credit": 846,
+   "Classic Credit": 664,
+   "Credit Builder": 280,
+   "Everyday Debit": 4163,
+   "Low Rate Credit": 434,
+   "Premier Debit": 414,
+   "Premier World": 80,
+   "Prepaid Travel": 165,
+   "Rewards Gold": 302,
+   "Student Debit": 384,
+   "Travel Credit": 518
+  }
+ },
+ "Wales & NI": {
+  "customers": 1671,
+  "atRisk": 188,
+  "revenueAtRisk": 12365.91,
+  "revenue": 147746.68,
+  "deposits": 72453216.0,
+  "risk_segment": {
+   "Budget builders": 0.13432835820895522,
+   "Cash and branch": 0.22988505747126436,
+   "Digital natives": 0.12371134020618557,
+   "Established savers": 0.059113300492610835,
+   "Growing families": 0.06537530266343826,
+   "Regular travellers": 0.047619047619047616
+  },
+  "risk_products": {
+   "1": 0.19284603421461896,
+   "2": 0.08064516129032258,
+   "3": 0.05357142857142857,
+   "4": 0.021052631578947368
+  },
+  "risk_age": {
+   "18-29": 0.093841642228739,
+   "30-44": 0.11013986013986014,
+   "45-59": 0.105,
+   "60-74": 0.13953488372093023,
+   "75+": 0.15
+  },
+  "risk_digital": {
+   "No": 0.17547169811320754,
+   "Yes": 0.08326029798422437
+  },
+  "depositShare": {
+   "Core": 0.06734298723192632,
+   "Plus": 0.14555806604913163,
+   "Premier": 0.23952851175025827,
+   "Private": 0.5475704349686837
+  },
+  "late": {
+   "Balance Transfer": 0.08928571428571429,
+   "Cashback Credit": 0.007575757575757576,
+   "Classic Credit": 0.017937219730941704,
+   "Credit Builder": 0.021505376344086023,
+   "Low Rate Credit": 0.024844720496894408,
+   "Premier World": 0.0,
+   "Rewards Gold": 0.0,
+   "Travel Credit": 0.01910828025477707
+  },
+  "limits": {
+   "Balance Transfer": 0.6367804487179487,
+   "Cashback Credit": 0.25981099372730276,
+   "Classic Credit": 0.4260615464184122,
+   "Credit Builder": 0.5779733727810651,
+   "Low Rate Credit": 0.2622749258854736,
+   "Premier World": 0.25309417040358745,
+   "Rewards Gold": 0.2970089546427876,
+   "Travel Credit": 0.26555789008072544
+  },
+  "spend12": 19551406.97,
+  "growth": 0.0885851164841227,
+  "spendChange": {
+   "Balance Transfer": -6730.220000000001,
+   "Cashback Credit": 249005.25000000023,
+   "Classic Credit": 37627.25999999989,
+   "Credit Builder": 20126.089999999997,
+   "Everyday Debit": 638457.4699999988,
+   "Low Rate Credit": 15477.789999999979,
+   "Premier Debit": 194391.77000000002,
+   "Premier World": 78322.72000000009,
+   "Prepaid Travel": 5687.790000000008,
+   "Rewards Gold": 124899.71999999997,
+   "Student Debit": 23351.03999999998,
+   "Travel Credit": 210406.04999999993
+  },
+  "forecast": [
+   1939553.2314768722,
+   1562914.810038903,
+   1527693.486193143,
+   1680582.7185141654,
+   1710047.179715762,
+   1776479.4907240057
+  ],
+  "offer": {
+   "Cashback Credit": 22819.320000000003,
+   "Classic Credit": 8331.46,
+   "Credit Builder": 3011.5599999999995,
+   "Low Rate Credit": 4729.619999999999,
+   "Rewards Gold": 9296.5,
+   "Travel Credit": 13287.2
+  },
+  "cards": {
+   "Balance Transfer": 112,
+   "Cashback Credit": 264,
+   "Classic Credit": 223,
+   "Credit Builder": 93,
+   "Everyday Debit": 1420,
+   "Low Rate Credit": 161,
+   "Premier Debit": 139,
+   "Premier World": 32,
+   "Prepaid Travel": 47,
+   "Rewards Gold": 113,
+   "Student Debit": 112,
+   "Travel Credit": 157
+  }
+ }
+}

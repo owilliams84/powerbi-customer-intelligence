@@ -1,0 +1,397 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "vAsk",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 810,
+    "width": 1440,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "milestoneCustomerIntelligence8F2C41D7A95B4E03",
+    "query": {
+      "queryState": {
+        "fields": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Assistant Grid"
+                    }
+                  },
+                  "Property": "Kind"
+                }
+              },
+              "queryRef": "Assistant Grid.Kind",
+              "nativeQueryRef": "Kind",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Assistant Grid"
+                    }
+                  },
+                  "Property": "Region"
+                }
+              },
+              "queryRef": "Assistant Grid.Region",
+              "nativeQueryRef": "Region",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Assistant Grid"
+                    }
+                  },
+                  "Property": "Segment"
+                }
+              },
+              "queryRef": "Assistant Grid.Segment",
+              "nativeQueryRef": "Segment",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Assistant Grid"
+                    }
+                  },
+                  "Property": "Tier"
+                }
+              },
+              "queryRef": "Assistant Grid.Tier",
+              "nativeQueryRef": "Tier",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Assistant Grid"
+                    }
+                  },
+                  "Property": "Age Band"
+                }
+              },
+              "queryRef": "Assistant Grid.Age Band",
+              "nativeQueryRef": "Age Band",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Assistant Grid"
+                    }
+                  },
+                  "Property": "Products"
+                }
+              },
+              "queryRef": "Assistant Grid.Products",
+              "nativeQueryRef": "Products",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Assistant Grid"
+                    }
+                  },
+                  "Property": "Digital"
+                }
+              },
+              "queryRef": "Assistant Grid.Digital",
+              "nativeQueryRef": "Digital",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Assistant Grid"
+                    }
+                  },
+                  "Property": "Card"
+                }
+              },
+              "queryRef": "Assistant Grid.Card",
+              "nativeQueryRef": "Card",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Assistant Grid"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "Assistant Grid.Month",
+              "nativeQueryRef": "Month",
+              "active": true
+            }
+          ]
+        },
+        "values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metrics"
+                    }
+                  },
+                  "Property": "Grid Customers"
+                }
+              },
+              "queryRef": "Metrics.Grid Customers",
+              "nativeQueryRef": "Grid Customers",
+              "displayName": "Customers"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metrics"
+                    }
+                  },
+                  "Property": "Grid At Risk"
+                }
+              },
+              "queryRef": "Metrics.Grid At Risk",
+              "nativeQueryRef": "Grid At Risk",
+              "displayName": "At Risk"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metrics"
+                    }
+                  },
+                  "Property": "Grid Deposits"
+                }
+              },
+              "queryRef": "Metrics.Grid Deposits",
+              "nativeQueryRef": "Grid Deposits",
+              "displayName": "Deposits"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metrics"
+                    }
+                  },
+                  "Property": "Grid Card Revenue"
+                }
+              },
+              "queryRef": "Metrics.Grid Card Revenue",
+              "nativeQueryRef": "Grid Card Revenue",
+              "displayName": "Card Revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metrics"
+                    }
+                  },
+                  "Property": "Grid Revenue At Risk"
+                }
+              },
+              "queryRef": "Metrics.Grid Revenue At Risk",
+              "nativeQueryRef": "Grid Revenue At Risk",
+              "displayName": "Revenue At Risk"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metrics"
+                    }
+                  },
+                  "Property": "Grid Offer Uplift"
+                }
+              },
+              "queryRef": "Metrics.Grid Offer Uplift",
+              "nativeQueryRef": "Grid Offer Uplift",
+              "displayName": "Offer Uplift"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metrics"
+                    }
+                  },
+                  "Property": "Grid Cards"
+                }
+              },
+              "queryRef": "Metrics.Grid Cards",
+              "nativeQueryRef": "Grid Cards",
+              "displayName": "Cards"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metrics"
+                    }
+                  },
+                  "Property": "Grid Late Cards"
+                }
+              },
+              "queryRef": "Metrics.Grid Late Cards",
+              "nativeQueryRef": "Grid Late Cards",
+              "displayName": "Late Cards"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metrics"
+                    }
+                  },
+                  "Property": "Grid Balance"
+                }
+              },
+              "queryRef": "Metrics.Grid Balance",
+              "nativeQueryRef": "Grid Balance",
+              "displayName": "Balance"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metrics"
+                    }
+                  },
+                  "Property": "Grid Credit Limit"
+                }
+              },
+              "queryRef": "Metrics.Grid Credit Limit",
+              "nativeQueryRef": "Grid Credit Limit",
+              "displayName": "Credit Limit"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metrics"
+                    }
+                  },
+                  "Property": "Grid Spend"
+                }
+              },
+              "queryRef": "Metrics.Grid Spend",
+              "nativeQueryRef": "Grid Spend",
+              "displayName": "Spend"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Metrics"
+                    }
+                  },
+                  "Property": "Grid Payments"
+                }
+              },
+              "queryRef": "Metrics.Grid Payments",
+              "nativeQueryRef": "Grid Payments",
+              "displayName": "Payments"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

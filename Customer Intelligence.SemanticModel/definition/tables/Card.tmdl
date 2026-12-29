@@ -1,0 +1,37 @@
+/// The twelve cards on offer.
+table Card
+	lineageTag: 6db3599f-dfac-5098-8c77-bb815fea7712
+
+	column Card
+		dataType: string
+		isKey
+		lineageTag: 8296805a-00c9-5f07-8c98-93c6dfa333b9
+		summarizeBy: none
+		sourceColumn: Card
+		sortByColumn: 'Card Sort'
+
+	column 'Card Type'
+		dataType: string
+		lineageTag: cde997fc-4d47-5e68-8239-d99787adfdea
+		summarizeBy: none
+		sourceColumn: CardType
+
+	column 'Card Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6b6a5c1e-483b-5bc4-a703-5fc365500122
+		summarizeBy: none
+		sourceColumn: CardSort
+
+	partition Card = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "card.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Card", type text}, {"CardType", type text}, {"CardSort", Int64.Type}}, "en-GB")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
