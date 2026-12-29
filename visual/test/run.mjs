@@ -61,4 +61,6 @@ const { readdirSync } = await import("node:fs"); const tdir = join(here, "../../
 for (const f of readdirSync(tdir)) { const t = f.replace(".tmdl", ""); for (const l of readFileSync(join(tdir, f), "utf8").split("\n")) { let m = l.match(/^\tcolumn (.+)$/); if (m) cols.add(`'${t}'[${un(m[1])}]`); m = l.match(/^\tmeasure ('[^']+'|\w+) =/); if (m) meas.add(un(m[1])); } }
 for (const id in Q) for (const q of Q[id]) for (const x of ask(q, grid).dax) { for (const m of x.matchAll(/'[^']+'\[[^\]]+\]/g)) check(cols.has(m[0]), `DAX names ${m[0]}`); for (const m of x.replace(/'[^']+'\[[^\]]+\]/g, "").matchAll(/\[([^\]]+)\]/g)) check(meas.has(m[1]), `DAX names [${m[1]}]`); }
 total += section("DAX references");
+for (const f of readdirSync(join(here, "../src"))) check(!/el\("form"|onsubmit/.test(readFileSync(join(here, "../src", f), "utf8")), `${f} uses a form, which Power BI blocks`);
+total += section("Power BI sandbox");
 if (bad.length) { console.log("\nFAILED\n" + bad.join("\n")); process.exit(1); } console.log(`All ${total} checks passed.`);

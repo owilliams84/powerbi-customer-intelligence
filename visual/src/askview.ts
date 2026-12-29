@@ -11,9 +11,10 @@ export class AskView {
         el("h1", "", "Ask about customers, cards and spend", left); el("p", "", "Answers come from set calculations, not a language model. Nothing you type leaves this report.", left);
         SUGGESTIONS.forEach(s => { const q = el("button", "ci-sug", s, left); q.type = "button"; q.onclick = () => this.submit(s); });
         const main = el("div", "ci-main", undefined, body); this.thread = el("div", "ci-thread", undefined, main); this.thread.setAttribute("aria-live", "polite"); this.thread.tabIndex = 0;
-        const form = el("form", "ci-form", undefined, main); this.input = el("input", "", undefined, form); this.input.type = "text"; this.input.maxLength = 300; this.input.placeholder = "Ask about cards, customers, spend or risk"; this.input.setAttribute("aria-label", "Your question");
-        const go = el("button", "ci-go", "Ask", form); go.type = "submit"; form.onsubmit = e => { e.preventDefault(); this.submit(this.input.value); };
-        this.input.addEventListener("keydown", e => e.stopPropagation());
+        // Not a <form>: Power BI sandboxes visuals without allow-forms, so a submit event never fires.
+        const form = el("div", "ci-form", undefined, main); this.input = el("input", "", undefined, form); this.input.type = "text"; this.input.maxLength = 300; this.input.placeholder = "Ask about cards, customers, spend or risk"; this.input.setAttribute("aria-label", "Your question");
+        const go = el("button", "ci-go", "Ask", form); go.type = "button"; go.onclick = () => this.submit(this.input.value);
+        this.input.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); this.submit(this.input.value); } });
         el("div", "ci-foot", "Fictional bank. Synthetic data.", this.root);
     }
     data(rows: GridRow[]) {
