@@ -42,7 +42,7 @@ export class DotsView {
     }
     resize(w: number, h: number) { if (w === this.W && h === this.H) return; const first = !this.W; this.W = w; this.H = h;
         const d = Math.min(window.devicePixelRatio || 1, 2); this.canvas.width = w * d; this.canvas.height = h * d; this.canvas.style.width = w + "px"; this.canvas.style.height = h + "px"; this.ctx.setTransform(d, 0, 0, d, 0, 0);
-        this.root.classList.toggle("ci-small", w < 900 || h < 520);
+        this.root.classList.toggle("ci-small", w < 900 || h < 520); this.root.classList.toggle("ci-narrow", w < 640);
         if (this.rows.length) { if (first) this.data(this.rows); else this.go(true); } }
     show(q: number, region?: string) { this.q = q; if (region !== undefined) this.region = region; this.go(); }
     private sum(ids: number[], f: (r: DotRow) => number) { let t = 0; for (const i of ids) t += f(this.rows[i]); return t; }
@@ -63,7 +63,7 @@ export class DotsView {
     }
     private say(big: string, line: string, more: string[]) { const b = el("div", "ci-say", undefined, this.side); el("div", "ci-big", big, b); el("div", "ci-line", line, b); more.forEach(m => el("div", "ci-more", m, b)); }
     private key(items: [string, string][]) { items.forEach(([c, t]) => { const k = el("span", "ci-key", undefined, this.legend); const s = el("i", "", undefined, k); s.style.background = c; el("span", "", t, k); }); }
-    private area() { const small = this.root.classList.contains("ci-small"), l = small ? 210 : 330; return { x: l, y: 78, w: this.W - l - 40, h: this.H - 78 - (small ? 118 : 148) }; }
+    private area() { if (this.W < 640) return { x: 14, y: 256, w: this.W - 28, h: this.H - 256 - 108 }; const small = this.root.classList.contains("ci-small"), l = small ? 210 : 330; return { x: l, y: 78, w: this.W - l - 40, h: this.H - 78 - (small ? 118 : 148) }; }
 
     private leave() {
         const a = this.area(), r = this.live.filter(i => this.rows[i].risk), s = this.live.filter(i => !this.rows[i].risk), n = this.live.length;
@@ -79,14 +79,14 @@ export class DotsView {
         for (const g of this.globe) { const n = g.ids.length; for (let k = 0; k < n; k++) { const i = g.ids[k], yy = 1 - 2 * (k + .5) / n, rad = Math.sqrt(1 - yy * yy), th = k * GOLDEN + rot; this.tx[i] = g.cx + Math.cos(th) * rad * g.r; this.ty[i] = g.cy + yy * g.r; this.dim[i] = Math.sin(th) < 0 ? 1 : 0; } }
     }
     private columns(gs: { label: string; ids: number[]; head: string; sub: string; tip: string[]; dim?: boolean }[]) {
-        const a = this.area(), gap = Math.max(10, a.w * .022), w = (a.w - gap * (gs.length - 1)) / gs.length, H = a.h - 96, max = Math.max(...gs.map(g => g.ids.length), 1);
-        const step = Math.max(1.5, Math.min(7, Math.sqrt(w * H / max))), per = Math.max(1, Math.floor(w / step)); this.size = Math.min(3, Math.max(1.3, step * .55)); const base = a.y + a.h - 44;
+        const a = this.area(), gap = Math.max(10, a.w * .022), w = (a.w - gap * (gs.length - 1)) / gs.length, H = a.h - (this.W < 640 ? 112 : 96), max = Math.max(...gs.map(g => g.ids.length), 1);
+        const step = Math.max(this.W < 640 ? .7 : 1.5, Math.min(7, Math.sqrt(w * H / max))), per = Math.max(1, Math.floor(w / step)); this.size = Math.min(3, Math.max(this.W < 640 ? .7 : 1.3, step * .55)); const base = a.y + a.h - 44;
         gs.forEach((g, c) => { const x0 = a.x + c * (w + gap) + (w - per * step) / 2, ids = [...g.ids].sort((p, q) => Number(this.rows[q].risk) - Number(this.rows[p].risk));
             ids.forEach((i, k) => { this.tx[i] = x0 + (k % per) * step + step / 2; this.ty[i] = base - Math.floor(k / per) * step - step / 2; if (g.dim) this.dim[i] = 1; });
             const h = Math.ceil(ids.length / per) * step, x = a.x + c * (w + gap); this.groups.push({ label: g.label, idx: ids, x, y: base - h, w, h, head: g.head, sub: g.sub, tip: g.tip });
-            this.label(x + w / 2, base - h - 46, g.head, g.sub, w); this.label(x + w / 2, base + 8, "", g.label, w, true); });
+            this.label(x + w / 2, base - h - (this.W < 640 ? 50 : 46), g.head, g.sub, w); this.label(x + w / 2, base + 8, "", g.label, w, true); });
     }
-    private label(x: number, y: number, head: string, sub: string, w = 200, strong = false) { const d = el("div", "ci-label" + (strong ? " strong" : ""), undefined, this.labels); d.style.left = x + "px"; d.style.top = y + "px"; d.style.width = Math.max(60, w) + "px"; if (head) el("b", "", head, d); el("span", "", sub, d); }
+    private label(x: number, y: number, head: string, sub: string, w = 200, strong = false) { const d = el("div", "ci-label" + (strong ? " strong" : ""), undefined, this.labels); d.style.left = x + "px"; d.style.top = y + "px"; d.style.width = Math.max(this.W < 640 ? 44 : 60, w) + "px"; if (head) el("b", "", head, d); el("span", "", sub, d); }
     private split(vals: string[], get: (r: DotRow) => string) { const m = new Map(vals.map(v => [v, [] as number[]])); for (const i of this.live) { const a = m.get(get(this.rows[i])); if (a) a.push(i); } return [...m].filter(([, v]) => v.length >= MIN_GROUP); }
     private riskCols(gs: [string, number[]][]) { this.columns(gs.map(([label, ids]) => ({ label, ids, head: pct(this.risk(ids) / ids.length), sub: `${int(this.risk(ids))} of ${int(ids.length)}`, tip: [`${int(ids.length)} customers`, `${int(this.risk(ids))} might leave`, `${gbp(this.sum(ids, r => r.risk ? r.revenue : 0))} revenue at risk`] }))); this.key([["#DCE3F2", "One dot is one customer"], ["#E3BC3C", "Might leave"]]); }
     private who() {

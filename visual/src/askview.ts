@@ -22,8 +22,8 @@ export class AskView {
         this.rows = rows; clear(this.access); el("span", "", "Your access: ", this.access); el("b", "", scopeName(rows), this.access);
         if (sig !== this.sig) { this.sig = sig; this.ctx = undefined; clear(this.thread); this.empty(); }
     }
-    resize(w: number, h: number) { this.root.classList.toggle("ci-small", w < 900 || h < 520); }
-    private empty() { const r = otherRegion(regionsIn(this.rows)), eg = r ? `in ${r}` : "Digital natives", e = el("div", "ci-empty", undefined, this.thread); el("p", "", this.rows.length ? `Pick a question on the left, or type your own below. You can follow up with something like "What about ${eg}?"` : "No rows reached this visual. Refresh the report, or check your access.", e); }
+    resize(w: number, h: number) { this.root.classList.toggle("ci-small", w < 900 || h < 520); this.root.classList.toggle("ci-narrow", w < 640); }
+    private empty() { const r = otherRegion(regionsIn(this.rows)), eg = r ? `in ${r}` : "Digital natives", e = el("div", "ci-empty", undefined, this.thread); el("p", "", this.rows.length ? `Pick a suggested question, or type your own below. You can follow up with something like "What about ${eg}?"` : "No rows reached this visual. Refresh the report, or check your access.", e); }
     submit(text: string) {
         const q = text.trim(); if (!q) return; this.input.value = "";
         const t0 = performance.now(), a = ask(q, this.rows, this.ctx), ms = performance.now() - t0; this.ctx = a.context || this.ctx;
