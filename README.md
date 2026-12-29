@@ -28,7 +28,7 @@ If a page says the visual can't be found, import `visual/dist/*.pbiviz` with **V
 
 ## How the assistant works
 
-It is not a language model. It matches a question to one of 16 topics, runs that topic's sums and fills in a sentence. It can't invent a figure, and it says so when it has no answer. Nothing typed leaves the report.
+It is not a language model. It matches a question to one of 17 topics, runs that topic's sums and fills in a sentence. It can't invent a figure, and it says so when it has no answer. Nothing typed leaves the report.
 
 **Privacy**
 - The Ask page only receives group totals, with no customer key. This is the control that matters.
