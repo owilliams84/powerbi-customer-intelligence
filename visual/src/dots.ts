@@ -73,7 +73,7 @@ export class DotsView {
         this.groups = [{ label: "Likely to stay", idx: s, x: c1 - R, y: cy - R, w: 2 * R, h: 2 * R, head: int(s.length), sub: "likely to stay", tip: [] }, { label: "Might leave", idx: r, x: c2 - rr, y: cy - rr, w: 2 * rr, h: 2 * rr, head: int(r.length), sub: "might leave", tip: [] }];
         this.groups.forEach(g => { g.tip = [`${int(g.idx.length)} customers`, `${gbp(this.sum(g.idx, x => x.deposits))} deposits`, `${gbp(this.sum(g.idx, x => x.revenue))} revenue a year`]; this.label(g.x + g.w / 2, g.y + g.h + 6, "", g.sub); });
         this.say(int(r.length), `of ${int(n)} customers might leave`, [`That is ${pct(r.length / n)}. They bring the bank ${gbp(this.sum(r, x => x.revenue))} of card revenue a year.`]);
-        this.key([["#DCE3F2", "One dot is one customer"], ["#E3BC3C", "Might leave"]]);
+        this.key([["#E5E5EA", "One dot is one customer"], ["#FF6A00", "Might leave"]]);
     }
     private place(rot: number) {
         for (const g of this.globe) { const n = g.ids.length; for (let k = 0; k < n; k++) { const i = g.ids[k], yy = 1 - 2 * (k + .5) / n, rad = Math.sqrt(1 - yy * yy), th = k * GOLDEN + rot; this.tx[i] = g.cx + Math.cos(th) * rad * g.r; this.ty[i] = g.cy + yy * g.r; this.dim[i] = Math.sin(th) < 0 ? 1 : 0; } }
@@ -88,7 +88,7 @@ export class DotsView {
     }
     private label(x: number, y: number, head: string, sub: string, w = 200, strong = false) { const d = el("div", "ci-label" + (strong ? " strong" : ""), undefined, this.labels); d.style.left = x + "px"; d.style.top = y + "px"; d.style.width = Math.max(this.W < 640 ? 44 : 60, w) + "px"; if (head) el("b", "", head, d); el("span", "", sub, d); }
     private split(vals: string[], get: (r: DotRow) => string) { const m = new Map(vals.map(v => [v, [] as number[]])); for (const i of this.live) { const a = m.get(get(this.rows[i])); if (a) a.push(i); } return [...m].filter(([, v]) => v.length >= MIN_GROUP); }
-    private riskCols(gs: [string, number[]][]) { this.columns(gs.map(([label, ids]) => ({ label, ids, head: pct(this.risk(ids) / ids.length), sub: `${int(this.risk(ids))} of ${int(ids.length)}`, tip: [`${int(ids.length)} customers`, `${int(this.risk(ids))} might leave`, `${gbp(this.sum(ids, r => r.risk ? r.revenue : 0))} revenue at risk`] }))); this.key([["#DCE3F2", "One dot is one customer"], ["#E3BC3C", "Might leave"]]); }
+    private riskCols(gs: [string, number[]][]) { this.columns(gs.map(([label, ids]) => ({ label, ids, head: pct(this.risk(ids) / ids.length), sub: `${int(this.risk(ids))} of ${int(ids.length)}`, tip: [`${int(ids.length)} customers`, `${int(this.risk(ids))} might leave`, `${gbp(this.sum(ids, r => r.risk ? r.revenue : 0))} revenue at risk`] }))); this.key([["#E5E5EA", "One dot is one customer"], ["#FF6A00", "Might leave"]]); }
     private who() {
         const rt = (v: number[]) => this.risk(v) / v.length, gs = this.split(SEGMENTS, r => r.segment).sort((a, b) => rt(b[1]) - rt(a[1])); if (!gs.length) return;
         const lo = gs[gs.length - 1]; this.say(pct(rt(gs[0][1])), `of ${gs[0][0]} customers might leave`, [`The average is ${pct(this.risk(this.live) / this.live.length)}. ${lo[0]} are the safest, at ${pct(rt(lo[1]))}.`]); this.riskCols(gs);
@@ -107,13 +107,13 @@ export class DotsView {
             this.groups.push({ label, idx: ids, x: x1, y: y1, w: Math.max(w, 8), h, head: pct(ids.length / n), sub: pct(ds / dep) + " of deposits", tip }, { label, idx: ids, x: x2, y: y2, w: w2, h, head: "", sub: "", tip }); this.bars.push({ x: x2, y: y2, w: w2, h });
             if (w > 70) this.label(x1 + w / 2, y1 + h + 6, "", `${label} ${pct(ids.length / n)}`, w); if (w2 > 50) this.label(x2 + w2 / 2, y2 + h + 6, "", `${label} ${pct(ds / dep)}`, w2 + 10); x1 += w + gap; x2 += w2 + gap; });
         const top = gs.filter(g => g[0] === "Private" || g[0] === "Premier").reduce((t, g) => t.concat(g[1]), [] as number[]);
-        this.say(pct(this.sum(top, r => r.deposits) / dep, 0), `of deposits belong to ${pct(top.length / n, 0)} of customers`, [`They are the Private and Premier tiers. ${int(this.risk(top))} of them might leave.`]); this.key([["#DCE3F2", "One dot is one customer"], ["#E3BC3C", "Might leave"]]);
+        this.say(pct(this.sum(top, r => r.deposits) / dep, 0), `of deposits belong to ${pct(top.length / n, 0)} of customers`, [`They are the Private and Premier tiers. ${int(this.risk(top))} of them might leave.`]); this.key([["#E5E5EA", "One dot is one customer"], ["#FF6A00", "Might leave"]]);
     }
     private offer() {
         const none = this.live.filter(i => this.rows[i].next === "No offer"), names = [...new Set(this.live.map(i => this.rows[i].next))].filter(x => x !== "No offer"), up = (v: number[]) => this.sum(v, r => r.uplift);
         const gs = this.split(names, r => r.next).sort((a, b) => up(b[1]) - up(a[1])); if (!gs.length) return; none.forEach(i => { this.on[i] = 0; });
         this.columns(gs.map(([label, ids]) => ({ label, ids, head: gbp(up(ids)), sub: `${int(ids.length)} people`, tip: [`${int(ids.length)} customers fit`, `About £${Math.round(up(ids) / ids.length)} more a month each`] })));
-        this.say(gbp(up(gs[0][1])), `more spend a month, at most, from ${gs[0][0]}`, [`${int(gs[0][1].length)} customers fit this card. This assumes everyone accepts, so treat it as a ceiling.`, `${int(none.length)} customers have no offer, including everyone at risk of leaving.`]); this.key([["#DCE3F2", "One dot is one customer who fits the card"]]);
+        this.say(gbp(up(gs[0][1])), `more spend a month, at most, from ${gs[0][0]}`, [`${int(gs[0][1].length)} customers fit this card. This assumes everyone accepts, so treat it as a ceiling.`, `${int(none.length)} customers have no offer, including everyone at risk of leaving.`]); this.key([["#E5E5EA", "One dot is one customer who fits the card"]]);
     }
     private drawChips() { clear(this.chips); const s = new Set(this.rows.map(r => r.region)), rs = REGIONS.filter(r => s.has(r)); if (rs.length < 2) { el("span", "ci-only", rs[0] || "", this.chips); return; }
         ["", ...rs].forEach(r => { const b = el("button", "ci-chip" + (r === this.region ? " on" : ""), r || "All regions", this.chips); b.type = "button"; b.setAttribute("aria-pressed", String(r === this.region)); b.onclick = () => this.show(this.q, r); }); }
@@ -124,8 +124,8 @@ export class DotsView {
         const c = this.ctx, n = this.rows.length, s = this.size; c.clearRect(0, 0, this.W, this.H);
         for (let i = 0; i < n; i++) { let t = (e - this.delay[i]) / .65; t = t < 0 ? 0 : t > 1 ? 1 : t; t = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; this.x[i] = this.fx[i] + (this.tx[i] - this.fx[i]) * t; this.y[i] = this.fy[i] + (this.ty[i] - this.fy[i]) * t; }
         const pass = (risk: boolean, dim: number, col: string) => { c.fillStyle = col; c.beginPath(); for (let i = 0; i < n; i++) if (this.on[i] && this.rows[i].risk === risk && this.dim[i] === dim) c.rect(this.x[i] - s / 2, this.y[i] - s / 2, s, s); c.fill(); };
-        pass(false, 1, "rgba(160,176,212,.34)"); pass(true, 1, "rgba(227,188,60,.42)"); pass(false, 0, "rgba(220,227,242,.88)"); pass(true, 0, "#E3BC3C");
-        c.fillStyle = `rgba(124,146,196,${.55 * Math.min(1, Math.max(0, e))})`; for (const b of this.bars) c.fillRect(b.x, b.y, b.w, b.h);
+        pass(false, 1, "rgba(199,199,204,.32)"); pass(true, 1, "rgba(255,106,0,.5)"); pass(false, 0, "rgba(255,255,255,.86)"); pass(true, 0, "#FF6A00");
+        c.fillStyle = `rgba(142,142,147,${.55 * Math.min(1, Math.max(0, e))})`; for (const b of this.bars) c.fillRect(b.x, b.y, b.w, b.h);
         this.labels.style.opacity = String(once ? 1 : Math.min(1, Math.max(0, (e - .55) * 2.5)));
         if (!once && (e < 1.1 || (spin && now - this.t0 < 14000))) this.raf = requestAnimationFrame(t => this.frame(t));
     }

@@ -44,8 +44,8 @@ export class AskView {
     private chart(parent: HTMLElement, pts: { label: string; value: number; forecast: boolean }[]) {
         const W = 640, H = 170, L = 8, R = 8, T = 22, B = 24, s = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "ci-chart", role: "img", "aria-label": `Monthly card spend from ${monthLabel(pts[0].label)} to ${monthLabel(pts[pts.length - 1].label)}` }, parent);
         const max = Math.max(...pts.map(p => p.value)) * 1.05, bw = (W - L - R) / pts.length;
-        svg("line", { x1: L, x2: W - R, y1: H - B, y2: H - B, stroke: "#3A4A6B" }, s);
-        pts.forEach((p, i) => { const h = (H - T - B) * p.value / max, x = L + i * bw, r = svg("rect", { x: x + 2, y: H - B - h, width: bw - 4, height: h, rx: 1.5, fill: p.forecast ? "#C9A227" : "#7C92C4" }, s), t = svg("title", {}, r); t.textContent = `${monthLabel(p.label)}: ${gbp(p.value)}${p.forecast ? " expected" : ""}`;
+        svg("line", { x1: L, x2: W - R, y1: H - B, y2: H - B, stroke: "#3A3A3C" }, s);
+        pts.forEach((p, i) => { const h = (H - T - B) * p.value / max, x = L + i * bw, r = svg("rect", { x: x + 2, y: H - B - h, width: bw - 4, height: h, rx: 1.5, fill: p.forecast ? "#FF6A00" : "#8E8E93" }, s), t = svg("title", {}, r); t.textContent = `${monthLabel(p.label)}: ${gbp(p.value)}${p.forecast ? " expected" : ""}`;
             if (i % 6 === 0 || i === pts.length - 1) { const l = svg("text", { x: x + bw / 2, y: H - 8, "text-anchor": i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle", class: "ax" }, s); l.textContent = monthLabel(p.label); } });
         const f = pts.findIndex(p => p.forecast); if (f > 0) { const a = svg("text", { x: L + f * bw - 6, y: 13, "text-anchor": "end", class: "ax" }, s); a.textContent = "Actual"; const e = svg("text", { x: L + f * bw + 4, y: 13, class: "ax gold" }, s); e.textContent = "Expected"; }
     }

@@ -137,7 +137,7 @@ J(RP / "definition/pages/pages.json", {"$schema": f"{DEF}/pagesMetadata/1.0.0/sc
 off = [{"properties": {"show": lit("false")}}]
 for pid, (title, f, v) in pages.items():
     J(RP / f"definition/pages/{pid}/page.json", {"$schema": f"{DEF}/page/2.0.0/schema.json", "name": pid, "displayName": title, "displayOption": "FitToPage", "height": HGT, "width": W,
-        "objects": {"background": [{"properties": {"color": {"solid": {"color": lit("'#0A1326'")}}, "transparency": lit("0D")}}]}})
+        "objects": {"background": [{"properties": {"color": {"solid": {"color": lit("'#000000'")}}, "transparency": lit("0D")}}]}})
     J(RP / f"definition/pages/{pid}/visuals/v{pid[2:]}/visual.json", {"$schema": f"{DEF}/visualContainer/2.5.0/schema.json", "name": f"v{pid[2:]}", "position": {"x": 0, "y": 0, "z": 0, "height": HGT, "width": W, "tabOrder": 0},
         "visual": {"visualType": GUID, "query": {"queryState": {"fields": {"projections": f}, "values": {"projections": v}}}, "visualContainerObjects": {"title": off, "background": off, "border": off, "visualHeader": off}, "drillFilterOtherVisuals": True}})
 print("model and report written")
