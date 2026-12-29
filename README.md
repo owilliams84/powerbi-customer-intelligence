@@ -3,6 +3,9 @@
 A two-page Power BI report for a fictional UK bank, with a custom visual and a built-in assistant.
 All data is synthetic. Kestrel Bank, its customers and its cards are invented.
 
+Inspired by a Power BI banking demo from Samer M and Moataz Elmesmary, shared on LinkedIn.
+The code and data here were built from scratch.
+
 | Page | What it does |
 |---|---|
 | Customers | 24,000 dots, one per customer, regroup to answer five questions about who might leave, who holds the money and what to offer |
